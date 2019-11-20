@@ -1,4 +1,4 @@
-Release procedure
+# Release procedure
 
 * First check if all issues are solved for this release. If not fix or assign them to next release.
 * Update version number in `CMakeLists.txt` in the root
