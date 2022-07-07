@@ -8,3 +8,17 @@
 * Use the format v2.0.0
 * Download the tarball, make sure that everything works properly.
 * Announce the release! Let people know we have a new release.
+
+## Update python-casacore
+
+Part of this procedure could go to continuous integration / Github Actions, but it hasn't been done yet.
+
+After the casacore release:
+
+* If they are not built automatically, build the docker images `py*.docker` by running `docker/make_images.sh` in the casacore repository.
+* Update the version of python-casacore in its file `casacore/__init__.py`.
+* Build the docker images `py*binary_wheel.docker` in the python-casacore repository, under `.github/workflows`
+* Extract the binary wheels from those docker images, upload them to pypi, e.g. using `twine`.
+* Download the wheel artefact from the OS X github actions job, and upload it to pypi.
+* Tag a python-casacore release.
+* Make a source release from the tagged python-casacore version with `python setup.py sdist` and upload it pypi.
